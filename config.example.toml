@@ -1,0 +1,21 @@
+[server]
+# Path to the Unix domain socket for CLI <-> daemon communication.
+# Defaults to $XDG_RUNTIME_DIR/agent-email/agent-emaild.sock
+# socket_path = "/run/user/1000/agent-email/agent-emaild.sock"
+
+[email]
+imap_host = "imap.example.com"
+imap_port = 993
+smtp_host = "smtp.example.com"
+smtp_port = 587
+username = "agent@example.com"
+# Shell command to retrieve the password (avoids plaintext on disk)
+password_command = "pass show email/agent"
+
+[[irc]]
+server = "irc.libera.chat"
+port = 6697
+tls = true
+nick = "agent-bot"
+channels = ["#my-channel"]
+# password_command = "pass show irc/libera"
