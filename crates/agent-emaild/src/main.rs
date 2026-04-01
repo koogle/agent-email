@@ -1,5 +1,6 @@
 mod api;
 mod config;
+mod email;
 mod store;
 
 use std::sync::Arc;
@@ -43,14 +44,25 @@ async fn main() -> anyhow::Result<()> {
     // Remove stale socket file if it exists
     let _ = std::fs::remove_file(&socket_path);
 
-    let store = Arc::new(Store::new());
+    let db_path = config.db_path();
+    info!("Database: {}", db_path);
+    let store = Arc::new(Store::open(&db_path)?);
     let app = api::router(store.clone());
 
     let listener = UnixListener::bind(&socket_path)?;
     info!("Listening on {}", socket_path);
 
-    // TODO: Spawn IMAP watcher task when email config is present
-    // TODO: Spawn IRC client tasks for each configured server
+    // Spawn IMAP watcher if email is configured
+    if let Some(ref email_config) = config.email {
+        let email_config = email_config.clone();
+        let store = store.clone();
+        tokio::spawn(async move {
+            if let Err(e) = email::imap_watch(email_config, store).await {
+                tracing::error!("IMAP watcher exited with error: {}", e);
+            }
+        });
+        info!("IMAP watcher started");
+    }
 
     axum::serve(listener, app.into_make_service())
         .with_graceful_shutdown(shutdown_signal())

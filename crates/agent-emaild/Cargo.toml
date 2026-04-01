@@ -24,3 +24,10 @@ uuid = { version = "1", features = ["v4"] }
 chrono = { version = "0.4", features = ["serde"] }
 tokio-util = { version = "0.7", features = ["net", "codec"] }
 anyhow = "1"
+rusqlite = { version = "0.31", features = ["bundled"] }
+async-imap = "0.10"
+async-native-tls = "0.5"
+async-std = "1"
+futures = "0.3"
+mail-parser = "0.9"
+tokio-stream = { version = "0.1", features = ["sync"] }

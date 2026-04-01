@@ -27,6 +27,8 @@ pub struct Message {
     pub timestamp: String,
     /// IRC channel name, if applicable
     pub channel: Option<String>,
+    /// Thread ID for conversation tracking (e.g. email In-Reply-To chain)
+    pub thread_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

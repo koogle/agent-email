@@ -1,6 +1,7 @@
 mod inbox;
 mod send;
 mod status;
+mod watch;
 
 use std::sync::Arc;
 
@@ -18,5 +19,6 @@ pub fn router(store: Arc<Store>) -> Router {
         .route("/v1/inbox/{id}/archive", post(inbox::handle_archive))
         .route("/v1/reply", post(send::handle_reply))
         .route("/v1/status", get(status::handle_status))
+        .route("/v1/watch", get(watch::handle_watch))
         .with_state(store)
 }

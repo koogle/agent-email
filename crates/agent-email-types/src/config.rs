@@ -15,11 +15,17 @@ pub struct ServerConfig {
     /// Path to the Unix domain socket.
     /// Defaults to $XDG_RUNTIME_DIR/agent-email/agent-emaild.sock
     pub socket_path: Option<String>,
+    /// Path to the SQLite database file.
+    /// Defaults to $XDG_DATA_HOME/agent-email/messages.db
+    pub db_path: Option<String>,
 }
 
 impl Default for ServerConfig {
     fn default() -> Self {
-        Self { socket_path: None }
+        Self {
+            socket_path: None,
+            db_path: None,
+        }
     }
 }
 
@@ -74,5 +80,18 @@ impl Config {
             return format!("{}/agent-email/agent-emaild.sock", runtime_dir);
         }
         "/tmp/agent-email/agent-emaild.sock".to_string()
+    }
+
+    pub fn db_path(&self) -> String {
+        if let Some(ref path) = self.server.db_path {
+            return path.clone();
+        }
+        if let Ok(data_dir) = std::env::var("XDG_DATA_HOME") {
+            return format!("{}/agent-email/messages.db", data_dir);
+        }
+        if let Ok(home) = std::env::var("HOME") {
+            return format!("{}/.local/share/agent-email/messages.db", home);
+        }
+        "/tmp/agent-email/messages.db".to_string()
     }
 }

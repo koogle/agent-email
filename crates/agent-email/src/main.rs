@@ -77,6 +77,12 @@ enum Commands {
 
     /// Show daemon connection status
     Status,
+
+    /// Watch for new messages in real-time (SSE stream)
+    Watch,
+
+    /// One-shot poll for unread messages then exit (agent loop friendly)
+    Poll,
 }
 
 #[tokio::main]
@@ -138,6 +144,12 @@ async fn main() -> anyhow::Result<()> {
         Commands::Status => {
             let resp = commands::status::status(&client).await?;
             output::print_status(&resp, cli.json);
+        }
+        Commands::Watch => {
+            commands::watch::watch(&client, cli.json).await?;
+        }
+        Commands::Poll => {
+            commands::watch::poll(&client, cli.json).await?;
         }
     }
 

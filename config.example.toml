@@ -3,6 +3,10 @@
 # Defaults to $XDG_RUNTIME_DIR/agent-email/agent-emaild.sock
 # socket_path = "/run/user/1000/agent-email/agent-emaild.sock"
 
+# Path to SQLite database for persistent message storage.
+# Defaults to $XDG_DATA_HOME/agent-email/messages.db
+# db_path = "/home/agent/.local/share/agent-email/messages.db"
+
 [email]
 imap_host = "imap.example.com"
 imap_port = 993

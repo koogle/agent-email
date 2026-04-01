@@ -34,6 +34,7 @@ pub async fn handle_send(
         body: req.body,
         timestamp: now,
         channel: None,
+        thread_id: None,
     };
 
     store.insert(msg);
